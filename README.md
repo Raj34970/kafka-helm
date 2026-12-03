@@ -78,3 +78,14 @@ helm lint ./kafka
 helm upgrade --install lxhome-kraft ./kafka -n kafka
 
 ```
+
+
+# For the login to AKHQ
+
+```shell
+# Generate SHA-256 hash for your admin password
+echo -n 'super-strong-password' | sha256sum | awk '{print $1}'
+
+# Generate a JWT signing secret
+openssl rand -base64 48
+```
