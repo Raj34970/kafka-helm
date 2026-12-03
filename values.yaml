@@ -1,0 +1,79 @@
+clusterName: lxhome-kraft
+kafkaVersion: "4.3.2"
+
+nodePool:
+  name: dual-role
+  replicas: 3
+  roles:
+    - controller
+    - broker
+  storage:
+    type: ephemeral
+
+listeners:
+  - name: plain
+    port: 9092
+    type: internal
+    tls: false
+  - name: tls
+    port: 9093
+    type: internal
+    tls: true
+
+config:
+  offsets.topic.replication.factor: 1
+  transaction.state.log.replication.factor: 1
+  transaction.state.log.min.isr: 1
+  default.replication.factor: 1
+  min.insync.replicas: 1
+
+entityOperator:
+  enabled: true
+
+
+configuration:
+  micronaut:
+    security:
+      enabled: true
+  akhq:
+    connections:
+      lxhome-kraft:
+        properties:
+          bootstrap.servers: "lxhome-kraft-kafka-bootstrap.kafka.svc:9092"
+    security:
+      default-group: no-roles
+
+secrets:
+  micronaut:
+    security:
+      token:
+        jwt:
+          signatures:
+            secret:
+              generator:
+                secret: "af2lVs4YHZrSvEfTayDGqDDibEgljso2p4P4BqxnelWWqLgiyr2TBSb34pFVtCC8"
+  akhq:
+    security:
+      basic-auth:
+        - username: admin
+          password: "af447cdef2625c544bab90994b96d1de16c55b8d01c6ef1ce47b69f02ef43c67"
+          passwordHash: SHA256
+          groups:
+            - admin
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  apiVersion: networking.k8s.io/v1
+  ingressClassName: traefik
+  portnumber: 8080
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+  hosts:
+    - akhq.k3s.lxhome.local
+  paths:
+    - /
+  tls: []

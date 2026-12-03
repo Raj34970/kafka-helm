@@ -1,0 +1,6 @@
+apiVersion: v2
+name: lxhome-kafka-cluster
+description: Strimzi KRaft Kafka cluster for lxhome-kraft
+type: application
+version: 0.1.0
+appVersion: "4.3.2"
