@@ -74,6 +74,7 @@ ingress:
     traefik.ingress.kubernetes.io/router.entrypoints: web
   hosts:
     - akhq.k3s.lxhome.local
+    - akhq.lxhome.fr
   paths:
     - /
   tls: []

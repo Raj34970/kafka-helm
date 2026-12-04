@@ -37,6 +37,14 @@ kubectl get pods -n kafka
 kubectl apply -f KRaft/kafka-cluster.yaml -n kafka
 ```
 
+# Now install the AKHQ
+```shell
+# === Step 9. Installing AKHQ =====
+helm upgrade --install akhq akhq/akhq -n kafka -f values.yaml
+kubectl rollout status deployment/akhq -n kafka
+kubectl get pods,svc,ingress -n kafka
+```
+
 # Debug
 
 ```shell
@@ -78,7 +86,6 @@ helm lint ./kafka
 helm upgrade --install lxhome-kraft ./kafka -n kafka
 
 ```
-
 
 # For the login to AKHQ
 
